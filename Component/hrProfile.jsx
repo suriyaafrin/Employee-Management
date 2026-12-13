@@ -105,7 +105,7 @@ const HrProfile = async () => {
                 <Section
                     title="Contact Information"
                     icon={<Mail size={21} />}
-                    color="blue"
+                    color="emerald"
                 >
                     <Info label="Email" value={employee.email} />
                     <Info label="Phone" value={employee.phone} />
@@ -132,7 +132,7 @@ const HrProfile = async () => {
                 <Section
                     title="Company Information"
                     icon={<Building2 size={21} />}
-                    color="purple"
+                    color="emerald"
                 >
                     <Info label="Company" value={employee.company?.name} />
                     <Info label="Department" value={employee.company?.department} />
@@ -148,7 +148,7 @@ const HrProfile = async () => {
                 <Section
                     title="Education Information"
                     icon={<GraduationCap size={21} />}
-                    color="orange"
+                    color="emerald"
                 >
                     <Info label="University" value={employee.university} />
                 </Section>
@@ -157,7 +157,7 @@ const HrProfile = async () => {
                 <Section
                     title="Bank Information"
                     icon={<CreditCard size={21} />}
-                    color="pink"
+                    color="emerald"
                 >
                     <Info label="Card Type" value={employee.bank?.cardType} />
                     <Info label="Card Expiry" value={employee.bank?.cardExpire} />
@@ -168,7 +168,7 @@ const HrProfile = async () => {
                 <Section
                     title="System Information"
                     icon={<Laptop size={21} />}
-                    color="cyan"
+                    color="emerald"
                 >
                     <Info label="User Agent" value={employee.userAgent} />
                     <Info label="Role" value={employee.role} />
@@ -178,7 +178,7 @@ const HrProfile = async () => {
                 <Section
                     title="Other Information"
                     icon={<Globe size={21} />}
-                    color="teal"
+                    color="emerald"
                 >
                     <Info label="EIN" value="Hidden for privacy" />
                     <Info label="SSN" value="Hidden for privacy" />
