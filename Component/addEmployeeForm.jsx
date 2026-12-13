@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { addEmployee } from "@/lib/api";
 
 const initialForm = {
     firstName: "",
@@ -44,6 +45,18 @@ const AddEmployeeForm = ({ onAdd }) => {
     const handleChange = (e) => {
         const { name, value } = e.target;
 
+        // Name fields: only letters, spaces, hyphens and apostrophes
+        const nameFields = ["firstName", "lastName", "maidenName"];
+
+        if (nameFields.includes(name)) {
+            const onlyLetters = /^[A-Za-z\s'-]*$/;
+
+            // Invalid character হলে state update হবে না
+            if (!onlyLetters.test(value)) {
+                return;
+            }
+        }
+
         setFormData((prev) => ({
             ...prev,
             [name]: value,
@@ -69,8 +82,8 @@ const AddEmployeeForm = ({ onAdd }) => {
             birthDate: formData.birthDate,
             image: formData.image,
             bloodGroup: formData.bloodGroup,
-            height: Number(formData.height),
-            weight: Number(formData.weight),
+            height: formData.height === "" ? 0 : Number(formData.height),
+            weight: formData.weight === "" ? 0 : Number(formData.weight),
             eyeColor: formData.eyeColor,
 
             hair: {
@@ -99,22 +112,8 @@ const AddEmployeeForm = ({ onAdd }) => {
         };
 
         try {
-            const response = await fetch(
-                "https://dummyjson.com/users/add",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(employeeData),
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Failed to add employee");
-            }
-
-            const data = await response.json();
+            // Call API function from api.js
+            const data = await addEmployee(employeeData);
 
             // Add employee to parent component
             onAdd({
@@ -249,7 +248,7 @@ const AddEmployeeForm = ({ onAdd }) => {
 
                                     {renderInput("First Name", "firstName", "text", true)}
                                     {renderInput("Last Name", "lastName", "text", true)}
-                                    {renderInput("Maiden Name", "maidenName")}
+                                    {renderInput("Maiden Name", "maidenName", "text")}
                                     {renderInput("Age", "age", "number", true)}
 
                                     {renderSelect(
@@ -260,8 +259,8 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     )}
 
                                     {renderInput("Date of Birth", "birthDate", "date")}
-                                    {renderInput("Blood Group", "bloodGroup")}
-                                    {renderInput("Profile Image URL", "image")}
+                                    {renderInput("Blood Group", "bloodGroup", "text")}
+                                    {renderInput("Profile Image URL", "image", "url")}
                                     {renderInput("Username", "username", "text", true)}
 
                                 </div>
@@ -289,12 +288,12 @@ const AddEmployeeForm = ({ onAdd }) => {
 
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-                                    {renderInput("Street Address", "address")}
-                                    {renderInput("City", "city")}
-                                    {renderInput("State", "state")}
-                                    {renderInput("State Code", "stateCode")}
-                                    {renderInput("Postal Code", "postalCode")}
-                                    {renderInput("Country", "country")}
+                                    {renderInput("Street Address", "address", "text")}
+                                    {renderInput("City", "city", "text")}
+                                    {renderInput("State", "state", "text")}
+                                    {renderInput("State Code", "stateCode", "text")}
+                                    {renderInput("Postal Code", "postalCode", "text")}
+                                    {renderInput("Country", "country", "text")}
 
                                 </div>
                             </section>
@@ -307,9 +306,9 @@ const AddEmployeeForm = ({ onAdd }) => {
 
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-                                    {renderInput("Company Name", "companyName")}
-                                    {renderInput("department", "department")}
-                                    {renderInput("Job Title", "jobTitle")}
+                                    {renderInput("Company Name", "companyName", "text")}
+                                    {renderInput("Department", "department", "text")}
+                                    {renderInput("Job Title", "jobTitle", "text")}
 
                                     {renderSelect(
                                         "Role",
@@ -317,7 +316,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                                         ["admin", "moderator", "user"]
                                     )}
 
-                                    {renderInput("University", "university")}
+                                    {renderInput("University", "university", "text")}
 
                                 </div>
                             </section>
@@ -332,9 +331,9 @@ const AddEmployeeForm = ({ onAdd }) => {
 
                                     {renderInput("Height (cm)", "height", "number")}
                                     {renderInput("Weight (kg)", "weight", "number")}
-                                    {renderInput("Eye Color", "eyeColor")}
-                                    {renderInput("Hair Color", "hairColor")}
-                                    {renderInput("Hair Type", "hairType")}
+                                    {renderInput("Eye Color", "eyeColor", "text")}
+                                    {renderInput("Hair Color", "hairColor", "text")}
+                                    {renderInput("Hair Type", "hairType", "text")}
 
                                 </div>
                             </section>

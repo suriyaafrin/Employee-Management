@@ -3,9 +3,21 @@
 
 import { Trash2 } from "lucide-react";
 
-export default function DeleteDeptButton() {
+export default function DeleteDeptButton({ id, onDelete }) {
+
     const handleDelete = () => {
-        // Delete functionality will be added here
+        if (typeof onDelete !== "function") {
+            console.error("DeleteDeptButton: onDelete function was not passed!");
+            return;
+        }
+
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this department?"
+        );
+
+        if (confirmDelete) {
+            onDelete(id);
+        }
     };
 
     return (

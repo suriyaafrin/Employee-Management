@@ -1,10 +1,10 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
-export default function Sidebar() {
+function SidebarNav() {
     const pathname = usePathname();
 
     const menuItems = [
@@ -61,5 +61,23 @@ export default function Sidebar() {
                 })}
             </nav>
         </aside>
+    );
+}
+
+export default function Sidebar() {
+    return (
+        <Suspense
+            fallback={
+                <aside className="h-screen w-[250px] shrink-0 bg-[#1B2522] px-4 py-6">
+                    <img
+                        src="/logo.svg"
+                        alt="StaffHub logo"
+                        className="mb-6 block h-auto w-40"
+                    />
+                </aside>
+            }
+        >
+            <SidebarNav />
+        </Suspense>
     );
 }

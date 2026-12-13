@@ -1,4 +1,6 @@
 
+"use client";
+
 import {
     Code2,
     Headset,
@@ -78,6 +80,7 @@ const departmentColors = {
 export default function DepartmentCard({
                                            department = "",
                                            employees = [],
+                                           onDelete = () => {},
                                        }) {
     const totalEmployees = employees.filter(
         (employee) =>
@@ -118,7 +121,10 @@ export default function DepartmentCard({
                         {shortName}
                     </span>
 
-                    <DeleteDeptButton />
+                    <DeleteDeptButton
+                        id={department}
+                        onDelete={onDelete}
+                    />
                 </div>
             </div>
 

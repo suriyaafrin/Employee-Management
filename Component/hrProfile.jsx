@@ -1,25 +1,18 @@
+
 import { getEmployeeById } from "../lib/api";
 
 import {
     UserRound,
     Mail,
-    Phone,
-    MapPin,
-    CalendarDays,
-    BriefcaseBusiness,
     Building2,
     CreditCard,
     GraduationCap,
     Globe,
-    User,
-    HeartPulse,
     Laptop,
-    ShieldCheck,
 } from "lucide-react";
 
 const HrProfile = async () => {
 
-    // DummyJSON API থেকে user information আনা
     const employee = await getEmployeeById(1);
 
     if (!employee) {
@@ -33,31 +26,32 @@ const HrProfile = async () => {
     const fullName = `${employee.firstName} ${employee.lastName}`;
 
     return (
-        <div className="min-h-screen bg-gray-50 p-6 md:p-8">
+        <div className="min-h-screen bg-[#F0FDF4] p-6 md:p-8">
 
             {/* Page Heading */}
             <div className="mb-8">
                 <h1 className="text-2xl font-bold text-gray-800">
                     HR Profile
                 </h1>
-                <p className="text-sm text-gray-500 mt-1">
+
+                <p className="mt-1 text-sm text-gray-500">
                     View your personal and professional information.
                 </p>
             </div>
 
             {/* Profile Header */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-6">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
 
                 <div className="h-36 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600"></div>
 
                 <div className="px-6 pb-6">
 
-                    <div className="flex flex-col sm:flex-row sm:items-end gap-5 -mt-14">
+                    <div className="-mt-14 flex flex-col gap-5 sm:flex-row sm:items-end">
 
                         <img
                             src={employee.image}
                             alt={fullName}
-                            className="w-28 h-28 rounded-2xl border-4 border-white shadow-md bg-white"
+                            className="h-28 w-28 rounded-2xl border-4 border-white bg-white object-cover shadow-md"
                         />
 
                         <div className="flex-1 pt-2">
@@ -65,16 +59,16 @@ const HrProfile = async () => {
                                 {fullName}
                             </h2>
 
-                            <p className="text-gray-500 text-sm mt-1">
+                            <p className="mt-1 text-sm text-gray-500">
                                 @{employee.username}
                             </p>
 
-                            <p className="text-emerald-600 text-sm font-semibold mt-1 capitalize">
+                            <p className="mt-1 text-sm font-semibold capitalize text-emerald-600">
                                 {employee.role}
                             </p>
                         </div>
 
-                        <div className="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-xl text-sm font-semibold">
+                        <div className="rounded-xl bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
                             Employee ID: {employee.id}
                         </div>
 
@@ -83,7 +77,7 @@ const HrProfile = async () => {
             </div>
 
             {/* Information Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
                 {/* Personal Information */}
                 <Section
@@ -118,10 +112,7 @@ const HrProfile = async () => {
                     <Info label="Username" value={employee.username} />
                     <Info label="IP Address" value={employee.ip} />
                     <Info label="MAC Address" value={employee.macAddress} />
-                    <Info
-                        label="Address"
-                        value={employee.address?.address}
-                    />
+                    <Info label="Address" value={employee.address?.address} />
                     <Info label="City" value={employee.address?.city} />
                     <Info label="State" value={employee.address?.state} />
                     <Info label="State Code" value={employee.address?.stateCode} />
@@ -206,21 +197,60 @@ const HrProfile = async () => {
 function Section({ title, icon, color, children }) {
 
     const colors = {
-        emerald: "bg-emerald-100 text-emerald-600",
-        blue: "bg-blue-100 text-blue-600",
-        purple: "bg-purple-100 text-purple-600",
-        orange: "bg-orange-100 text-orange-600",
-        pink: "bg-pink-100 text-pink-600",
-        cyan: "bg-cyan-100 text-cyan-600",
-        teal: "bg-teal-100 text-teal-600",
+        emerald: {
+            card: "bg-emerald-50 border-emerald-100",
+            icon: "bg-emerald-100 text-emerald-700",
+            divider: "border-emerald-100",
+        },
+
+        blue: {
+            card: "bg-blue-50 border-blue-100",
+            icon: "bg-blue-100 text-blue-700",
+            divider: "border-blue-100",
+        },
+
+        purple: {
+            card: "bg-violet-50 border-violet-100",
+            icon: "bg-violet-100 text-violet-700",
+            divider: "border-violet-100",
+        },
+
+        orange: {
+            card: "bg-orange-50 border-orange-100",
+            icon: "bg-orange-100 text-orange-700",
+            divider: "border-orange-100",
+        },
+
+        pink: {
+            card: "bg-pink-50 border-pink-100",
+            icon: "bg-pink-100 text-pink-700",
+            divider: "border-pink-100",
+        },
+
+        cyan: {
+            card: "bg-cyan-50 border-cyan-100",
+            icon: "bg-cyan-100 text-cyan-700",
+            divider: "border-cyan-100",
+        },
+
+        teal: {
+            card: "bg-teal-50 border-teal-100",
+            icon: "bg-teal-100 text-teal-700",
+            divider: "border-teal-100",
+        },
     };
 
+    const selectedColor = colors[color];
+
     return (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div
+            className={`rounded-2xl border p-6 shadow-sm transition hover:shadow-md ${selectedColor.card}`}
+        >
 
-            <div className="flex items-center gap-3 mb-6">
+            {/* Section Header */}
+            <div className="mb-6 flex items-center gap-3">
 
-                <div className={`p-2.5 rounded-xl ${colors[color]}`}>
+                <div className={`rounded-xl p-2.5 ${selectedColor.icon}`}>
                     {icon}
                 </div>
 
@@ -230,6 +260,7 @@ function Section({ title, icon, color, children }) {
 
             </div>
 
+            {/* Information Rows */}
             <div className="space-y-5">
                 {children}
             </div>
@@ -243,13 +274,13 @@ function Section({ title, icon, color, children }) {
 function Info({ label, value }) {
 
     return (
-        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 border-b border-gray-50 pb-3 last:border-0">
+        <div className="flex flex-col gap-1 border-b border-black/5 pb-3 last:border-0 sm:flex-row sm:items-start sm:gap-4">
 
-            <p className="text-xs text-gray-400 sm:w-36 shrink-0">
+            <p className="shrink-0 text-xs text-gray-500 sm:w-36">
                 {label}
             </p>
 
-            <p className="text-sm font-semibold text-gray-700 break-words">
+            <p className="break-words text-sm font-semibold text-gray-700">
                 {value !== null && value !== undefined && value !== ""
                     ? String(value)
                     : "Not available"}

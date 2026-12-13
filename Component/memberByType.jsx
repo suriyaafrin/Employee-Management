@@ -1,7 +1,7 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { getEmployees } from "../lib/api";
 
 import {
     BarChart,
@@ -21,10 +21,9 @@ const MemberByType = () => {
     useEffect(() => {
         const fetchEmployees = async () => {
             try {
-                const res = await fetch("https://dummyjson.com/users");
-                const data = await res.json();
+                const data = await getEmployees();
 
-                setEmployees(data.users || []);
+                setEmployees(data || []);
             } catch (error) {
                 console.error("Failed to fetch employees:", error);
             } finally {

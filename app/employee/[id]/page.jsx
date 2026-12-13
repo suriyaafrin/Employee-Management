@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { getEmployeeById } from "../../../lib/api";
 import EmployeeDetails from "../../../Component/employeeDetails";
 
-async function EmployeeData({ id }) {
+async function EmployeeData({ params }) {
+    const { id } = await params;
+
     const employee = await getEmployeeById(id);
 
     if (!employee) {
@@ -14,9 +16,7 @@ async function EmployeeData({ id }) {
     return <EmployeeDetails employee={employee} />;
 }
 
-export default async function EmployeeDetailsPage({ params }) {
-    const { id } = await params;
-
+export default function EmployeeDetailsPage({ params }) {
     return (
         <Suspense
             fallback={
@@ -25,7 +25,7 @@ export default async function EmployeeDetailsPage({ params }) {
                 </div>
             }
         >
-            <EmployeeData id={id} />
+            <EmployeeData params={params} />
         </Suspense>
     );
 }
