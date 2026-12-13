@@ -1,5 +1,5 @@
 import "./globals.css";
-import DashboardLayout from "@/Component/dashboardLayout";
+import DashboardLayout from "../Component/dashboardLayout";
 
 
 
