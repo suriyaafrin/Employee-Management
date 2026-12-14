@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 
-function SidebarNav() {
+function SidebarNav({ open, onClose }) {
     const pathname = usePathname();
 
     const menuItems = [
@@ -27,7 +27,11 @@ function SidebarNav() {
     ];
 
     return (
-        <aside className="sticky top-0 box-border h-screen w-[250px] min-w-[250px] shrink-0 border-r border-[#293631] bg-[#1B2522] px-4 py-6">
+        <>
+        {open && (
+            <div aria-hidden="true" onClick={onClose} className="fixed inset-0 z-[55] bg-black/40 lg:hidden" />
+        )}
+        <aside className={`fixed inset-y-0 left-0 z-[60] box-border w-[250px] shrink-0 overflow-y-auto transition-[translate,visibility] duration-300 lg:visible lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"} border-r border-[#293631] bg-[#1B2522] px-4 py-6`}>
 
             {/* Logo */}
             <img
@@ -45,6 +49,7 @@ function SidebarNav() {
                         <Link
                             key={item.href}
                             href={item.href}
+                            onClick={onClose}
                             className={`relative rounded-lg px-3 py-3 text-sm no-underline transition-all duration-300 ${
                                 isActive
                                     ? "bg-[#263D34] font-semibold text-[#5BC6A2]"
@@ -61,14 +66,15 @@ function SidebarNav() {
                 })}
             </nav>
         </aside>
+        </>
     );
 }
 
-export default function Sidebar() {
+export default function Sidebar({ open, onClose }) {
     return (
         <Suspense
             fallback={
-                <aside className="h-screen w-[250px] shrink-0 bg-[#1B2522] px-4 py-6">
+                <aside className="hidden h-screen w-[250px] lg:block shrink-0 bg-[#1B2522] px-4 py-6">
                     <img
                         src="/logo.svg"
                         alt="StaffHub logo"
@@ -77,7 +83,7 @@ export default function Sidebar() {
                 </aside>
             }
         >
-            <SidebarNav />
+            <SidebarNav open={open} onClose={onClose} />
         </Suspense>
     );
 }

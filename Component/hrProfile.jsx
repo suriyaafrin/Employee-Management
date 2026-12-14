@@ -26,7 +26,7 @@ const HrProfile = async () => {
     const fullName = `${employee.firstName} ${employee.lastName}`;
 
     return (
-        <div className="min-h-screen bg-[#F0FDF4] p-6 md:p-8">
+        <div className="min-h-screen bg-[#F0FDF4] p-4 sm:p-6 md:p-8">
 
             {/* Page Heading */}
             <div className="mb-8">
@@ -44,7 +44,7 @@ const HrProfile = async () => {
 
                 <div className="h-36 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600"></div>
 
-                <div className="px-6 pb-6">
+                <div className="px-4 pb-6 sm:px-6">
 
                     <div className="-mt-14 flex flex-col gap-5 sm:flex-row sm:items-end">
 
@@ -54,7 +54,7 @@ const HrProfile = async () => {
                             className="h-28 w-28 rounded-2xl border-4 border-white bg-white object-cover shadow-md"
                         />
 
-                        <div className="flex-1 pt-2">
+                        <div className="min-w-0 flex-1 break-words pt-2">
                             <h2 className="text-2xl font-bold text-gray-800">
                                 {fullName}
                             </h2>
@@ -280,7 +280,7 @@ function Info({ label, value }) {
                 {label}
             </p>
 
-            <p className="break-words text-sm font-semibold text-gray-700">
+            <p className="min-w-0 break-words text-sm font-semibold text-gray-700">
                 {value !== null && value !== undefined && value !== ""
                     ? String(value)
                     : "Not available"}

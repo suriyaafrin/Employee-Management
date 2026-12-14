@@ -73,7 +73,7 @@ export default function Home() {
     };
 
     return (
-        <main className="flex min-h-screen flex-col bg-gradient-to-br from-emerald-50 via-white to-emerald-50 p-6 lg:px-24 lg:py-10">
+        <main className="flex min-h-screen flex-col bg-gradient-to-br from-emerald-50 via-white to-emerald-50 p-4 sm:p-6 lg:py-10 xl:px-16 2xl:px-24">
 
             {/* Header */}
             <header className="flex items-center gap-2 text-lg font-bold text-emerald-950">
@@ -83,10 +83,10 @@ export default function Home() {
                 Employee Management
             </header>
 
-            <div className="grid flex-1 items-center gap-12 py-8 lg:grid-cols-[420px_1fr]">
+            <div className="grid flex-1 items-center gap-12 py-8 xl:grid-cols-[420px_1fr]">
 
                 {/* Login Form */}
-                <section className="mx-auto w-full max-w-md rounded-3xl border border-emerald-100 bg-white px-8 py-10 shadow-sm sm:px-10">
+                <section className="mx-auto w-full max-w-md rounded-3xl border border-emerald-100 bg-white px-5 py-8 sm:py-10 shadow-sm sm:px-10">
 
                     <h1 className="mb-7 text-center text-2xl font-bold text-emerald-950">
                         HR Login
@@ -108,7 +108,7 @@ export default function Home() {
                             autoComplete="current-password"
                         />
 
-                        <div className="flex items-center justify-between text-xs text-gray-500">
+                        <div className="flex items-center flex-wrap justify-between gap-2 text-xs text-gray-500">
 
                             <label className="flex items-center gap-2">
                                 <input
@@ -139,7 +139,7 @@ export default function Home() {
                 </section>
 
                 {/* Illustration */}
-                <section className="relative hidden justify-center lg:flex">
+                <section className="relative hidden justify-center xl:flex">
 
                     <Illustration />
 

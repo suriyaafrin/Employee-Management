@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useSyncExternalStore } from "react";
 import {
     Bar,
     BarChart,
@@ -36,7 +37,18 @@ function CustomLegend() {
     );
 }
 
+const subscribe = (notify) => {
+    const query = window.matchMedia("(max-width: 639px)");
+    query.addEventListener("change", notify);
+    return () => query.removeEventListener("change", notify);
+};
+
 const EmployeeByUniversity = ({ employees = [] }) => {
+    const isMobile = useSyncExternalStore(
+        subscribe,
+        () => window.matchMedia("(max-width: 639px)").matches,
+        () => false
+    );
 
     // Group employees by university
     const universityData = Object.values(
@@ -88,7 +100,7 @@ const EmployeeByUniversity = ({ employees = [] }) => {
 
                 <ResponsiveContainer
                     width="100%"
-                    height={320}
+                    height={isMobile ? 420 : 320}
                 >
                     <BarChart
                         data={universityData}
@@ -114,7 +126,7 @@ const EmployeeByUniversity = ({ employees = [] }) => {
                         <YAxis
                             type="category"
                             dataKey="university"
-                            width={110}
+                            width={isMobile ? 80 : 110}
                             interval={0}
                             axisLine={axisStyle}
                             tickLine={false}
@@ -132,9 +144,9 @@ const EmployeeByUniversity = ({ employees = [] }) => {
 
                         <Legend
                             layout="vertical"
-                            align="right"
-                            verticalAlign="middle"
-                            width={80}
+                            align={isMobile ? "center" : "right"}
+                            verticalAlign={isMobile ? "bottom" : "middle"}
+                            width={isMobile ? undefined : 80}
                             content={<CustomLegend />}
                         />
 

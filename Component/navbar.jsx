@@ -11,11 +11,12 @@ import {
     Bell,
     ChevronDown,
     X,
+    Menu,
 } from "lucide-react";
 
 import { useEmployeeSearch } from "./employeeSearchContext";
 
-export default function Navbar({ employee }) {
+export default function Navbar({ employee, onMenuClick }) {
     const [inputValue, setInputValue] = useState("");
     const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -71,18 +72,28 @@ export default function Navbar({ employee }) {
     };
 
     return (
-        <nav className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white px-6 py-4 shadow-sm">
+        <nav className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white px-3 py-3 sm:px-6 sm:py-4 shadow-sm">
 
-            <div className="flex items-center justify-between gap-5">
+            <div className="flex items-center justify-between gap-2 sm:gap-5">
+
+                <button
+                    type="button"
+                    onClick={onMenuClick}
+                    aria-label="Open menu"
+                    className="shrink-0 rounded-lg p-2 text-gray-600 hover:bg-emerald-50 lg:hidden"
+                >
+                    <Menu size={22} />
+                </button>
+
 
                 {/* Search Bar */}
                 <form
                     onSubmit={handleSearch}
-                    className="relative flex w-full max-w-xl items-center rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100"
+                    className="relative flex min-w-0 flex-1 max-w-xl items-center rounded-xl border border-gray-200 bg-gray-50 px-2 py-1.5 sm:px-4 sm:py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100"
                 >
                     <Search
                         size={19}
-                        className="shrink-0 text-emerald-600"
+                        className="hidden shrink-0 text-emerald-600 sm:block"
                     />
 
                     <input
@@ -97,7 +108,7 @@ export default function Navbar({ employee }) {
                         }}
                         onFocus={() => setShowSuggestions(true)}
                         placeholder="Search employees, departments..."
-                        className="w-full bg-transparent px-3 py-1 text-sm text-gray-700 outline-none placeholder:text-gray-400"
+                        className="w-full min-w-0 bg-transparent px-2 sm:px-3 py-1 text-sm text-gray-700 outline-none placeholder:text-gray-400"
                     />
 
                     {inputValue && (
@@ -112,15 +123,15 @@ export default function Navbar({ employee }) {
 
                     <button
                         type="submit"
-                        className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                        className="flex items-center shrink-0 gap-2 rounded-lg bg-emerald-600 p-2 sm:px-4 text-sm font-semibold text-white transition hover:bg-emerald-700"
                     >
                         <Search size={16} />
-                        Search
+                        <span className="sr-only md:not-sr-only">Search</span>
                     </button>
 
                     {/* Suggestions Dropdown */}
                     {showSuggestions && inputValue.trim().length >= 2 && (
-                        <div className="absolute left-0 top-full z-[60] mt-2 max-h-80 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
+                        <div className="fixed left-3 right-3 top-[72px] z-[60] max-h-80 sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-2 sm:w-full sm:min-w-72 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
 
                             {filteredSuggestions.length > 0 ? (
                                 filteredSuggestions.map((item) => (
@@ -171,7 +182,7 @@ export default function Navbar({ employee }) {
                 </form>
 
                 {/* Right Section */}
-                <div className="flex shrink-0 items-center gap-5">
+                <div className="flex shrink-0 items-center gap-2 sm:gap-5">
 
                     {/* Notification */}
                     <button
@@ -186,7 +197,7 @@ export default function Navbar({ employee }) {
                     {/* Profile */}
                     <Link
                         href="/profile"
-                        className="flex items-center gap-3 rounded-xl border-l border-gray-200 p-2 pl-5 transition hover:bg-emerald-50"
+                        className="flex items-center gap-3 rounded-xl border-gray-200 p-1 sm:border-l sm:p-2 sm:pl-5 transition hover:bg-emerald-50"
                     >
                         <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm">
 
@@ -205,7 +216,7 @@ export default function Navbar({ employee }) {
 
                         </div>
 
-                        <div className="hidden sm:block">
+                        <div className="hidden md:block">
                             <h4 className="text-sm font-bold text-gray-800">
                                 {employee
                                     ? `${employee.firstName} ${employee.lastName}`
@@ -219,7 +230,7 @@ export default function Navbar({ employee }) {
 
                         <ChevronDown
                             size={18}
-                            className="text-gray-400"
+                            className="hidden text-gray-400 sm:block"
                         />
                     </Link>
 

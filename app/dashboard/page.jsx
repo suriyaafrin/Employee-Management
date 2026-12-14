@@ -64,7 +64,7 @@ async function DashboardContent() {
     ];
 
     return (
-        <div className="min-h-screen bg-[#F0FDF4] p-6">
+        <div className="min-h-screen bg-[#F0FDF4] p-4 sm:p-6">
 
             {/* Summary Cards */}
             <div className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -101,7 +101,7 @@ async function DashboardContent() {
             </div>
 
             {/* Dashboard Charts */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 *:min-w-0">
 
                 <EmployeeByGender employees={employees} />
 

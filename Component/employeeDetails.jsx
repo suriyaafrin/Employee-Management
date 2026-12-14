@@ -19,7 +19,7 @@ const EmployeeDetails = ({ employee }) => {
 
                 {/* Employee Profile */}
                 <div className="rounded-2xl bg-white p-6 shadow-sm">
-                    <div className="flex flex-col items-center gap-5 sm:flex-row">
+                    <div className="flex flex-col items-center gap-5 break-words text-center sm:flex-row sm:text-left">
 
                         <img
                             src={employee.image}

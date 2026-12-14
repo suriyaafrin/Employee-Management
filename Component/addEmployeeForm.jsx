@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { addEmployee } from "@/lib/api";
+import { addEmployee } from "../lib/api";
 
 const initialForm = {
     firstName: "",
@@ -210,7 +210,7 @@ const AddEmployeeForm = ({ onAdd }) => {
 
                 {/* Right Sidebar */}
                 <div
-                    className={`fixed right-0 top-0 flex h-screen w-full max-w-2xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
+                    className={`fixed right-0 top-0 flex h-dvh w-full max-w-2xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
                         isOpen
                             ? "translate-x-0"
                             : "translate-x-full"
@@ -219,7 +219,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                 >
 
                     {/* Sidebar Header */}
-                    <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-6 py-5">
+                    <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-4 sm:px-6 py-5">
 
                         <div>
                             <h2 className="text-xl font-bold text-gray-800">
@@ -248,7 +248,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                     >
 
                         {/* Scrollable Form Content */}
-                        <div className="flex-1 space-y-7 overflow-y-auto p-6">
+                        <div className="flex-1 space-y-7 overflow-y-auto p-4 sm:p-6">
 
                             {/* Personal Information */}
                             <section>
