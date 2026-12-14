@@ -45,13 +45,11 @@ const AddEmployeeForm = ({ onAdd }) => {
     const handleChange = (e) => {
         const { name, value } = e.target;
 
-        // Name fields: only letters, spaces, hyphens and apostrophes
         const nameFields = ["firstName", "lastName", "maidenName"];
 
         if (nameFields.includes(name)) {
             const onlyLetters = /^[A-Za-z\s'-]*$/;
 
-            // Invalid character হলে state update হবে না
             if (!onlyLetters.test(value)) {
                 return;
             }
@@ -112,10 +110,8 @@ const AddEmployeeForm = ({ onAdd }) => {
         };
 
         try {
-            // Call API function from api.js
             const data = await addEmployee(employeeData);
 
-            // Add employee to parent component
             onAdd({
                 ...employeeData,
                 ...data,
@@ -124,12 +120,8 @@ const AddEmployeeForm = ({ onAdd }) => {
                 hair: employeeData.hair,
             });
 
-            // Reset Form
             setFormData(initialForm);
-
-            // Close Modal
             setIsOpen(false);
-
             setMessage("");
 
         } catch (error) {
@@ -206,37 +198,57 @@ const AddEmployeeForm = ({ onAdd }) => {
                 + Add Employee
             </button>
 
-            {/* Modal */}
-            {isOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+            {/* Sidebar Overlay */}
+            <div
+                className={`fixed inset-0 z-50 bg-black/30 transition-opacity duration-300 ${
+                    isOpen
+                        ? "visible opacity-100"
+                        : "invisible opacity-0"
+                }`}
+                onClick={() => setIsOpen(false)}
+            >
 
-                    <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-xl">
+                {/* Right Sidebar */}
+                <div
+                    className={`fixed right-0 top-0 flex h-screen w-full max-w-2xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
+                        isOpen
+                            ? "translate-x-0"
+                            : "translate-x-full"
+                    }`}
+                    onClick={(e) => e.stopPropagation()}
+                >
 
-                        {/* Modal Header */}
-                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-6 py-5">
+                    {/* Sidebar Header */}
+                    <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-6 py-5">
 
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-800">
-                                    Add New Employee
-                                </h2>
+                        <div>
+                            <h2 className="text-xl font-bold text-gray-800">
+                                Add New Employee
+                            </h2>
 
-                                <p className="mt-1 text-sm text-gray-500">
-                                    Enter employee information below.
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsOpen(false)}
-                                className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-gray-500 hover:bg-gray-100"
-                            >
-                                ×
-                            </button>
-
+                            <p className="mt-1 text-sm text-gray-500">
+                                Enter employee information below.
+                            </p>
                         </div>
 
-                        {/* Form */}
-                        <form onSubmit={handleSubmit} className="space-y-7 p-6">
+                        <button
+                            type="button"
+                            onClick={() => setIsOpen(false)}
+                            className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-gray-500 transition hover:bg-gray-100"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                    {/* Form */}
+                    <form
+                        onSubmit={handleSubmit}
+                        className="flex min-h-0 flex-1 flex-col"
+                    >
+
+                        {/* Scrollable Form Content */}
+                        <div className="flex-1 space-y-7 overflow-y-auto p-6">
 
                             {/* Personal Information */}
                             <section>
@@ -244,11 +256,11 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     Personal Information
                                 </h3>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                                     {renderInput("First Name", "firstName", "text", true)}
                                     {renderInput("Last Name", "lastName", "text", true)}
-                                    {renderInput("Maiden Name", "maidenName", "text")}
+                                    {renderInput("Maiden Name", "maidenName")}
                                     {renderInput("Age", "age", "number", true)}
 
                                     {renderSelect(
@@ -259,7 +271,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     )}
 
                                     {renderInput("Date of Birth", "birthDate", "date")}
-                                    {renderInput("Blood Group", "bloodGroup", "text")}
+                                    {renderInput("Blood Group", "bloodGroup")}
                                     {renderInput("Profile Image URL", "image", "url")}
                                     {renderInput("Username", "username", "text", true)}
 
@@ -286,14 +298,14 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     Address Information
                                 </h3>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                                    {renderInput("Street Address", "address", "text")}
-                                    {renderInput("City", "city", "text")}
-                                    {renderInput("State", "state", "text")}
-                                    {renderInput("State Code", "stateCode", "text")}
-                                    {renderInput("Postal Code", "postalCode", "text")}
-                                    {renderInput("Country", "country", "text")}
+                                    {renderInput("Street Address", "address")}
+                                    {renderInput("City", "city")}
+                                    {renderInput("State", "state")}
+                                    {renderInput("State Code", "stateCode")}
+                                    {renderInput("Postal Code", "postalCode")}
+                                    {renderInput("Country", "country")}
 
                                 </div>
                             </section>
@@ -304,11 +316,11 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     Job Information
                                 </h3>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div className="grid grid-cols-1 gap-4">
 
-                                    {renderInput("Company Name", "companyName", "text")}
-                                    {renderInput("Department", "department", "text")}
-                                    {renderInput("Job Title", "jobTitle", "text")}
+                                    {renderInput("Company Name", "companyName")}
+                                    {renderInput("Department", "department")}
+                                    {renderInput("Job Title", "jobTitle")}
 
                                     {renderSelect(
                                         "Role",
@@ -316,7 +328,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                                         ["admin", "moderator", "user"]
                                     )}
 
-                                    {renderInput("University", "university", "text")}
+                                    {renderInput("University", "university")}
 
                                 </div>
                             </section>
@@ -327,13 +339,13 @@ const AddEmployeeForm = ({ onAdd }) => {
                                     Additional Information
                                 </h3>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                                     {renderInput("Height (cm)", "height", "number")}
                                     {renderInput("Weight (kg)", "weight", "number")}
-                                    {renderInput("Eye Color", "eyeColor", "text")}
-                                    {renderInput("Hair Color", "hairColor", "text")}
-                                    {renderInput("Hair Type", "hairType", "text")}
+                                    {renderInput("Eye Color", "eyeColor")}
+                                    {renderInput("Hair Color", "hairColor")}
+                                    {renderInput("Hair Type", "hairType")}
 
                                 </div>
                             </section>
@@ -345,33 +357,33 @@ const AddEmployeeForm = ({ onAdd }) => {
                                 </p>
                             )}
 
-                            {/* Buttons */}
-                            <div className="flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5">
+                        </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => setIsOpen(false)}
-                                    className="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
-                                >
-                                    Cancel
-                                </button>
+                        {/* Sidebar Footer */}
+                        <div className="flex shrink-0 justify-end gap-3 border-t border-gray-100 bg-white px-6 py-4">
 
-                                <button
-                                    type="submit"
-                                    disabled={loading}
-                                    className="rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
-                                >
-                                    {loading ? "Saving..." : "Save Employee"}
-                                </button>
+                            <button
+                                type="button"
+                                onClick={() => setIsOpen(false)}
+                                className="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50"
+                            >
+                                Cancel
+                            </button>
 
-                            </div>
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                            >
+                                {loading ? "Saving..." : "Save Employee"}
+                            </button>
 
-                        </form>
+                        </div>
 
-                    </div>
+                    </form>
 
                 </div>
-            )}
+            </div>
         </>
     );
 };
