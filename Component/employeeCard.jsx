@@ -1,42 +1,49 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import AddEmployeeForm from "./addEmployeeForm";
 import { useEmployeeSearch } from "./employeeSearchContext";
+import { useEmployeeStore } from "../app/store/employeeStore";
 
-const EmployeeCard = ({ employees = [] }) => {
-    const [employeeList, setEmployeeList] = useState(employees);
-
-    const {
-        searchValue,
-        setEmployees,
-    } = useEmployeeSearch();
-
+const EmployeeCard = () => {
     const router = useRouter();
 
-    // Send employee list to Context for Navbar suggestions
-    useEffect(() => {
-        setEmployees(employeeList);
-    }, [employeeList, setEmployees]);
+    // Zustand store থেকে employee data
+    const employees = useEmployeeStore((state) => state.employees);
+    const addEmployee = useEmployeeStore((state) => state.addEmployee);
+    const deleteEmployee = useEmployeeStore((state) => state.deleteEmployee);
+    const resetEmployees = useEmployeeStore((state) => state.resetEmployees);
+    const loading = useEmployeeStore((state) => state.loading);
 
-    // Search employees
+    // Navbar search context
+    const { searchValue, setEmployees } = useEmployeeSearch();
+
+    // Navbar suggestions-এর জন্য employee list পাঠানো
+    useEffect(() => {
+        setEmployees(employees);
+    }, [employees, setEmployees]);
+
+    // Search
     const search = (searchValue || "").trim().toLowerCase();
 
-    const filteredEmployees = employeeList.filter((employee) => {
+    const filteredEmployees = employees.filter((employee) => {
         const fullName =
             `${employee.firstName || ""} ${employee.lastName || ""}`.toLowerCase();
 
         return (
             !search ||
             fullName.includes(search) ||
+            employee.name?.toLowerCase().includes(search) ||
             employee.email?.toLowerCase().includes(search) ||
             employee.phone?.toLowerCase().includes(search) ||
             employee.gender?.toLowerCase().includes(search) ||
             String(employee.age || "").includes(search) ||
+            employee.department?.toLowerCase().includes(search) ||
             employee.company?.department?.toLowerCase().includes(search) ||
             employee.company?.name?.toLowerCase().includes(search) ||
+            employee.designation?.toLowerCase().includes(search) ||
             employee.company?.title?.toLowerCase().includes(search) ||
             employee.role?.toLowerCase().includes(search) ||
             String(employee.id || "").includes(search)
@@ -45,17 +52,23 @@ const EmployeeCard = ({ employees = [] }) => {
 
     // Add employee
     const handleAddEmployee = (newEmployee) => {
-        setEmployeeList((prev) => [
-            ...prev,
-            newEmployee,
-        ]);
+        addEmployee(newEmployee);
     };
 
     // Delete employee
     const handleDeleteEmployee = (employeeId) => {
-        setEmployeeList((prev) =>
-            prev.filter((employee) => employee.id !== employeeId)
+        deleteEmployee(employeeId);
+    };
+
+    // Reset employees
+    const handleResetEmployees = async () => {
+        const confirmed = window.confirm(
+            "Are you sure? All added, edited and deleted employee changes will be reset."
         );
+
+        if (!confirmed) return;
+
+        await resetEmployees();
     };
 
     // Employee details
@@ -81,12 +94,23 @@ const EmployeeCard = ({ employees = [] }) => {
                     </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
 
                     <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
-                        Showing: {filteredEmployees.length} / {employeeList.length}
+                        Showing: {filteredEmployees.length} / {employees.length}
                     </span>
 
+                    {/* Reset Button */}
+                    <button
+                        type="button"
+                        onClick={handleResetEmployees}
+                        disabled={loading}
+                        className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {loading ? "Resetting..." : "Reset Employees"}
+                    </button>
+
+                    {/* Add Employee */}
                     <AddEmployeeForm onAdd={handleAddEmployee} />
 
                 </div>
@@ -144,19 +168,23 @@ const EmployeeCard = ({ employees = [] }) => {
                                         {employee.image ? (
                                             <img
                                                 src={employee.image}
-                                                alt={`${employee.firstName} ${employee.lastName}`}
+                                                alt={
+                                                    employee.name ||
+                                                    `${employee.firstName || ""} ${employee.lastName || ""}`
+                                                }
                                                 className="h-10 w-10 rounded-full border border-gray-200 object-cover"
                                             />
                                         ) : (
                                             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-700">
-                                                {employee.firstName?.[0]}
+                                                {employee.firstName?.[0] || employee.name?.[0]}
                                                 {employee.lastName?.[0]}
                                             </div>
                                         )}
 
                                         <div>
                                             <p className="whitespace-nowrap text-sm font-semibold text-gray-800">
-                                                {employee.firstName} {employee.lastName}
+                                                {employee.name ||
+                                                    `${employee.firstName || ""} ${employee.lastName || ""}`}
                                             </p>
 
                                             <p className="text-xs text-gray-400">
@@ -189,7 +217,9 @@ const EmployeeCard = ({ employees = [] }) => {
 
                                 {/* Department */}
                                 <td className="px-4 py-4 text-sm text-gray-600">
-                                    {employee.company?.department || "N/A"}
+                                    {employee.department ||
+                                        employee.company?.department ||
+                                        "N/A"}
                                 </td>
 
                                 {/* Company */}
@@ -199,9 +229,9 @@ const EmployeeCard = ({ employees = [] }) => {
 
                                 {/* Role */}
                                 <td className="px-4 py-4">
-                                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium capitalize text-emerald-700">
-                                        {employee.role || "N/A"}
-                                    </span>
+                                        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium capitalize text-emerald-700">
+                                            {employee.role || "N/A"}
+                                        </span>
                                 </td>
 
                                 {/* Delete */}

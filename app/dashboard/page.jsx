@@ -1,15 +1,22 @@
 
-import { Suspense } from "react";
-import { getEmployees } from "../../lib/api";
+"use client";
+
+import { useEffect } from "react";
+import { useEmployeeStore } from "../store/employeeStore";
 
 import EmployeeByGender from "../../Component/employeeByGender";
 import MemberByType from "../../Component/memberByType";
 import EmployeeByDepartment from "../../Component/employeeByDepartment";
 import EmployeeByUniversity from "../../Component/employeeByUniversity";
 
-async function DashboardContent() {
+function Dashboard() {
+    const employees = useEmployeeStore((state) => state.employees);
+    const loading = useEmployeeStore((state) => state.loading);
+    const loadEmployees = useEmployeeStore((state) => state.loadEmployees);
 
-    const employees = await getEmployees();
+    useEffect(() => {
+        loadEmployees();
+    }, [loadEmployees]);
 
     // Summary Card calculations
     const totalEmployees = employees.length;
@@ -24,7 +31,7 @@ async function DashboardContent() {
 
     const departments = new Set(
         employees
-            .map((employee) => employee.company?.department)
+            .map((employee) => employee.department || employee.company?.department)
             .filter(Boolean)
     ).size;
 
@@ -63,6 +70,16 @@ async function DashboardContent() {
         },
     ];
 
+    if (loading && employees.length === 0) {
+        return (
+            <div className="flex min-h-96 items-center justify-center">
+                <p className="font-semibold text-emerald-600">
+                    Loading Dashboard...
+                </p>
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen bg-[#F0FDF4] p-4 sm:p-6">
 
@@ -75,7 +92,6 @@ async function DashboardContent() {
                         className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
                     >
                         <div className="flex items-center justify-between">
-
                             <div>
                                 <p className="text-sm font-medium text-gray-500">
                                     {card.title}
@@ -90,10 +106,11 @@ async function DashboardContent() {
                                 </p>
                             </div>
 
-                            <div className={`flex h-11 w-11 items-center justify-center rounded-lg text-xl ${card.iconBg} ${card.iconColor}`}>
+                            <div
+                                className={`flex h-11 w-11 items-center justify-center rounded-lg text-xl ${card.iconBg} ${card.iconColor}`}
+                            >
                                 {card.icon}
                             </div>
-
                         </div>
                     </div>
                 ))}
@@ -117,18 +134,4 @@ async function DashboardContent() {
     );
 }
 
-export default function Dashboard() {
-    return (
-        <Suspense
-            fallback={
-                <div className="flex min-h-96 items-center justify-center">
-                    <p className="font-semibold text-emerald-600">
-                        Loading Dashboard...
-                    </p>
-                </div>
-            }
-        >
-            <DashboardContent />
-        </Suspense>
-    );
-}
+export default Dashboard;

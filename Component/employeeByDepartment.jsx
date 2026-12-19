@@ -9,7 +9,6 @@ import {
     CartesianGrid,
     Tooltip,
     ResponsiveContainer,
-    Dot,
 } from "recharts";
 
 const EmployeeByDepartment = ({ employees = [] }) => {
@@ -18,9 +17,9 @@ const EmployeeByDepartment = ({ employees = [] }) => {
     const departmentData = Object.values(
         employees.reduce((acc, employee) => {
 
-            const department = employee.company?.department;
+            const department = employee.department;
 
-            if (department) {
+            if (department && department !== "Unassigned") {
                 if (!acc[department]) {
                     acc[department] = {
                         department: department,
@@ -39,9 +38,7 @@ const EmployeeByDepartment = ({ employees = [] }) => {
     return (
         <div className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
 
-            {/* Chart Header */}
             <div className="mb-5">
-
                 <h2 className="text-lg font-bold text-gray-800">
                     Employees by Department
                 </h2>
@@ -49,16 +46,13 @@ const EmployeeByDepartment = ({ employees = [] }) => {
                 <p className="mt-1 text-sm text-gray-500">
                     Employee distribution across departments
                 </p>
-
             </div>
 
-            {/* Line Chart */}
             <div className="h-[300px] w-full">
 
                 {departmentData.length > 0 ? (
 
                     <ResponsiveContainer width="100%" height="100%">
-
                         <LineChart
                             data={departmentData}
                             margin={{
@@ -115,7 +109,6 @@ const EmployeeByDepartment = ({ employees = [] }) => {
                             />
 
                         </LineChart>
-
                     </ResponsiveContainer>
 
                 ) : (
@@ -128,9 +121,7 @@ const EmployeeByDepartment = ({ employees = [] }) => {
 
             </div>
 
-            {/* Total Departments */}
             <div className="mt-4 border-t border-gray-100 pt-4">
-
                 <div className="flex items-center justify-between">
 
                     <div>
@@ -148,7 +139,6 @@ const EmployeeByDepartment = ({ employees = [] }) => {
                     </div>
 
                 </div>
-
             </div>
 
         </div>

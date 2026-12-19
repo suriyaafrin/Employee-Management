@@ -1,19 +1,39 @@
 
-import { getEmployees } from "../../lib/api";
+"use client";
+
+import { useEffect } from "react";
+import { useEmployeeStore } from "../store/employeeStore";
+
 import DepartmentCard from "../../Component/departmentCard";
 import AddDepartmentButton from "../../Component/addDepartmentButton";
 
-export default async function Page() {
-    const employees = await getEmployees();
+export default function Page() {
+    const employees = useEmployeeStore((state) => state.employees);
+    const loading = useEmployeeStore((state) => state.loading);
+    const loadEmployees = useEmployeeStore((state) => state.loadEmployees);
 
-    // API থেকে Unique Department বের করা
+    useEffect(() => {
+        loadEmployees();
+    }, [loadEmployees]);
+
+    // Unique Department বের করা
     const departments = [
         ...new Set(
             employees
-                .map((employee) => employee.company?.department)
+                .map((employee) => employee.department || employee.company?.department)
                 .filter(Boolean)
         ),
     ];
+
+    if (loading && employees.length === 0) {
+        return (
+            <div className="flex min-h-96 items-center justify-center">
+                <p className="font-semibold text-emerald-600">
+                    Loading Departments...
+                </p>
+            </div>
+        );
+    }
 
     return (
         <main className="min-h-screen w-full bg-[#F0FDF4] p-5 text-gray-800 sm:p-8">
@@ -34,7 +54,6 @@ export default async function Page() {
                     </p>
                 </div>
 
-                {/* Add Department Button with Modal */}
                 <AddDepartmentButton />
             </div>
 

@@ -1,7 +1,8 @@
+
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { getEmployees } from "../lib/api";
+import React, { useEffect } from "react";
+import { useEmployeeStore } from "../app/store/employeeStore";
 
 import {
     BarChart,
@@ -14,25 +15,24 @@ import {
 } from "recharts";
 
 const MemberByType = () => {
-    const [employees, setEmployees] = useState([]);
-    const [loading, setLoading] = useState(true);
 
-    // Fetch API data
+    // Zustand Store থেকে Employee data নেওয়া
+    const employees = useEmployeeStore(
+        (state) => state.employees
+    );
+
+    const loading = useEmployeeStore(
+        (state) => state.loading
+    );
+
+    const loadEmployees = useEmployeeStore(
+        (state) => state.loadEmployees
+    );
+
+    // Store-এ data না থাকলে load করা
     useEffect(() => {
-        const fetchEmployees = async () => {
-            try {
-                const data = await getEmployees();
-
-                setEmployees(data || []);
-            } catch (error) {
-                console.error("Failed to fetch employees:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEmployees();
-    }, []);
+        loadEmployees();
+    }, [loadEmployees]);
 
     // Group employees by role
     const memberData = Object.values(
@@ -52,8 +52,13 @@ const MemberByType = () => {
         }, {})
     );
 
-    if (loading) {
-        return <p className="p-5 text-gray-500">Loading members...</p>;
+    // Loading State
+    if (loading && employees.length === 0) {
+        return (
+            <p className="p-5 text-gray-500">
+                Loading members...
+            </p>
+        );
     }
 
     return (

@@ -1,5 +1,9 @@
 
-import { getEmployeeById } from "../lib/api";
+"use client";
+
+import { useEffect } from "react";
+
+import { useEmployeeStore } from "../app/store/employeeStore";
 
 import {
     UserRound,
@@ -11,10 +15,43 @@ import {
     Laptop,
 } from "lucide-react";
 
-const HrProfile = async () => {
+const HrProfile = () => {
 
-    const employee = await getEmployeeById(1);
+    // Zustand Store থেকে Employee data নেওয়া
+    const employees = useEmployeeStore(
+        (state) => state.employees
+    );
 
+    const loading = useEmployeeStore(
+        (state) => state.loading
+    );
+
+    const loadEmployees = useEmployeeStore(
+        (state) => state.loadEmployees
+    );
+
+    // Component প্রথমবার load হলে Employee data load হবে
+    useEffect(() => {
+        loadEmployees();
+    }, [loadEmployees]);
+
+    // ID 1 এর Employee খুঁজে বের করা
+    const employee = employees.find(
+        (emp) => String(emp.id) === "1"
+    );
+
+    // Loading state
+    if (loading && employees.length === 0) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-[#F0FDF4]">
+                <p className="text-emerald-600 font-semibold">
+                    Loading Profile...
+                </p>
+            </div>
+        );
+    }
+
+    // Employee পাওয়া না গেলে
     if (!employee) {
         return (
             <div className="p-8 text-center text-red-500">
@@ -23,7 +60,27 @@ const HrProfile = async () => {
         );
     }
 
-    const fullName = `${employee.firstName} ${employee.lastName}`;
+    // Employee-এর নাম তৈরি করা
+    const fullName =
+        employee.name ||
+        `${employee.firstName || ""} ${employee.lastName || ""}`.trim();
+
+    // Company information
+    const companyName =
+        employee.company?.name || employee.companyName;
+
+    const companyDepartment =
+        employee.company?.department || employee.department;
+
+    const designation =
+        employee.company?.title || employee.designation;
+
+    // Hair information
+    const hairColor =
+        employee.hair?.color || employee.hairColor || "";
+
+    const hairType =
+        employee.hair?.type || employee.hairType || "";
 
     return (
         <div className="min-h-screen bg-[#F0FDF4] p-4 sm:p-6 md:p-8">
@@ -49,23 +106,25 @@ const HrProfile = async () => {
                     <div className="-mt-14 flex flex-col gap-5 sm:flex-row sm:items-end">
 
                         <img
-                            src={employee.image}
+                            src={employee.image || "/default-avatar.png"}
                             alt={fullName}
                             className="h-28 w-28 rounded-2xl border-4 border-white bg-white object-cover shadow-md"
                         />
 
                         <div className="min-w-0 flex-1 break-words pt-2">
+
                             <h2 className="text-2xl font-bold text-gray-800">
-                                {fullName}
+                                {fullName || "Not available"}
                             </h2>
 
                             <p className="mt-1 text-sm text-gray-500">
-                                @{employee.username}
+                                @{employee.username || "Not available"}
                             </p>
 
                             <p className="mt-1 text-sm font-semibold capitalize text-emerald-600">
-                                {employee.role}
+                                {employee.role || designation || "Employee"}
                             </p>
+
                         </div>
 
                         <div className="rounded-xl bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
@@ -85,19 +144,24 @@ const HrProfile = async () => {
                     icon={<UserRound size={21} />}
                     color="emerald"
                 >
-                    <Info label="First Name" value={employee.firstName} />
-                    <Info label="Last Name" value={employee.lastName} />
+                    <Info label="First Name" value={employee.firstName || fullName?.split(" ")[0]} />
+                    <Info label="Last Name" value={employee.lastName || fullName?.split(" ").slice(1).join(" ")} />
                     <Info label="Maiden Name" value={employee.maidenName} />
                     <Info label="Age" value={employee.age} />
                     <Info label="Gender" value={employee.gender} />
                     <Info label="Date of Birth" value={employee.birthDate} />
                     <Info label="Blood Group" value={employee.bloodGroup} />
-                    <Info label="Height" value={`${employee.height} cm`} />
-                    <Info label="Weight" value={`${employee.weight} kg`} />
+                    <Info label="Height" value={employee.height ? `${employee.height} cm` : null} />
+                    <Info label="Weight" value={employee.weight ? `${employee.weight} kg` : null} />
                     <Info label="Eye Color" value={employee.eyeColor} />
+
                     <Info
                         label="Hair"
-                        value={`${employee.hair?.color || ""} ${employee.hair?.type || ""}`}
+                        value={
+                            hairColor || hairType
+                                ? `${hairColor} ${hairType}`.trim()
+                                : null
+                        }
                     />
                 </Section>
 
@@ -118,6 +182,7 @@ const HrProfile = async () => {
                     <Info label="State Code" value={employee.address?.stateCode} />
                     <Info label="Postal Code" value={employee.address?.postalCode} />
                     <Info label="Country" value={employee.address?.country} />
+
                     <Info
                         label="Coordinates"
                         value={
@@ -134,14 +199,34 @@ const HrProfile = async () => {
                     icon={<Building2 size={21} />}
                     color="emerald"
                 >
-                    <Info label="Company" value={employee.company?.name} />
-                    <Info label="Department" value={employee.company?.department} />
-                    <Info label="Designation" value={employee.company?.title} />
-                    <Info label="Office Address" value={employee.company?.address?.address} />
-                    <Info label="Office City" value={employee.company?.address?.city} />
-                    <Info label="Office State" value={employee.company?.address?.state} />
-                    <Info label="Office Country" value={employee.company?.address?.country} />
-                    <Info label="Office Postal Code" value={employee.company?.address?.postalCode} />
+                    <Info label="Company" value={companyName} />
+                    <Info label="Department" value={companyDepartment} />
+                    <Info label="Designation" value={designation} />
+
+                    <Info
+                        label="Office Address"
+                        value={employee.company?.address?.address}
+                    />
+
+                    <Info
+                        label="Office City"
+                        value={employee.company?.address?.city}
+                    />
+
+                    <Info
+                        label="Office State"
+                        value={employee.company?.address?.state}
+                    />
+
+                    <Info
+                        label="Office Country"
+                        value={employee.company?.address?.country}
+                    />
+
+                    <Info
+                        label="Office Postal Code"
+                        value={employee.company?.address?.postalCode}
+                    />
                 </Section>
 
                 {/* Education Information */}
@@ -240,7 +325,7 @@ function Section({ title, icon, color, children }) {
         },
     };
 
-    const selectedColor = colors[color];
+    const selectedColor = colors[color] || colors.emerald;
 
     return (
         <div

@@ -1,32 +1,48 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEmployeeStore } from "../app/store/employeeStore";
 import DepartmentCard from "./departmentCard";
 
-export default function DepartmentList({
-                                           initialDepartments = [],
-                                           employees = [],
-                                       }) {
-    const [departments, setDepartments] = useState(initialDepartments);
+export default function DepartmentList({ onDelete }) {
 
-    const handleDeleteDepartment = (departmentName) => {
-        setDepartments((prevDepartments) =>
-            prevDepartments.filter(
-                (department) => department !== departmentName
-            )
+    const employees = useEmployeeStore(
+        (state) => state.employees
+    );
+
+
+    const departments = [
+        ...new Set(
+            employees
+                .map(
+                    (employee) =>
+                        employee.company?.department ||
+                        employee.department
+                )
+                .filter(Boolean)
+        ),
+    ];
+
+
+    if (departments.length === 0) {
+        return (
+            <div className="rounded-xl bg-white p-8 text-center text-gray-500">
+                No departments found.
+            </div>
         );
-    };
+    }
 
     return (
-        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
             {departments.map((department) => (
                 <DepartmentCard
                     key={department}
                     department={department}
-                    employees={employees}
-                    onDelete={handleDeleteDepartment}
+                    onDelete={onDelete}
                 />
             ))}
-        </section>
+
+        </div>
     );
 }

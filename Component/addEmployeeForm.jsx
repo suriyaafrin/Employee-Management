@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { addEmployee } from "../lib/api";
+import { useEmployeeStore } from "../app/store/employeeStore";
 
 const initialForm = {
     firstName: "",
@@ -34,8 +34,13 @@ const initialForm = {
     role: "",
 };
 
-const AddEmployeeForm = ({ onAdd }) => {
+const AddEmployeeForm = () => {
+    // Zustand Store থেকে addEmployee function নেওয়া
+    const addEmployee = useEmployeeStore(
+        (state) => state.addEmployee
+    );
 
+    // Local component state
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState(initialForm);
     const [loading, setLoading] = useState(false);
@@ -61,25 +66,29 @@ const AddEmployeeForm = ({ onAdd }) => {
         }));
     };
 
-    // Submit Form
-    const handleSubmit = async (e) => {
+    // Submit Form - Save Employee through Zustand
+    const handleSubmit = (e) => {
         e.preventDefault();
 
         setLoading(true);
         setMessage("");
 
         const employeeData = {
+            // Personal Information
+            name: `${formData.firstName} ${formData.lastName}`.trim(),
             firstName: formData.firstName,
             lastName: formData.lastName,
             maidenName: formData.maidenName,
-            age: Number(formData.age),
+            age: Number(formData.age) || 0,
             gender: formData.gender,
-            email: formData.email,
+            email: formData.email.trim(),
             phone: formData.phone,
             username: formData.username,
             birthDate: formData.birthDate,
             image: formData.image,
             bloodGroup: formData.bloodGroup,
+
+            // Additional Information
             height: formData.height === "" ? 0 : Number(formData.height),
             weight: formData.weight === "" ? 0 : Number(formData.weight),
             eyeColor: formData.eyeColor,
@@ -89,8 +98,10 @@ const AddEmployeeForm = ({ onAdd }) => {
                 type: formData.hairType,
             },
 
+            // Education
             university: formData.university,
 
+            // Address Information
             address: {
                 address: formData.address,
                 city: formData.city,
@@ -100,26 +111,20 @@ const AddEmployeeForm = ({ onAdd }) => {
                 country: formData.country,
             },
 
-            company: {
-                name: formData.companyName,
-                department: formData.department,
-                title: formData.jobTitle,
-            },
-
+            // Job Information
+            companyName: formData.companyName,
+            department: formData.department,
+            designation: formData.jobTitle,
             role: formData.role,
         };
 
         try {
-            const data = await addEmployee(employeeData);
+            // Zustand Store-এ Employee add করা
+            const newEmployee = addEmployee(employeeData);
 
-            onAdd({
-                ...employeeData,
-                ...data,
-                company: employeeData.company,
-                address: employeeData.address,
-                hair: employeeData.hair,
-            });
+            console.log("New Employee Added:", newEmployee);
 
+            // Form reset
             setFormData(initialForm);
             setIsOpen(false);
             setMessage("");
@@ -207,7 +212,6 @@ const AddEmployeeForm = ({ onAdd }) => {
                 }`}
                 onClick={() => setIsOpen(false)}
             >
-
                 {/* Right Sidebar */}
                 <div
                     className={`fixed right-0 top-0 flex h-dvh w-full max-w-2xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
@@ -217,7 +221,6 @@ const AddEmployeeForm = ({ onAdd }) => {
                     }`}
                     onClick={(e) => e.stopPropagation()}
                 >
-
                     {/* Sidebar Header */}
                     <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-4 sm:px-6 py-5">
 
@@ -238,7 +241,6 @@ const AddEmployeeForm = ({ onAdd }) => {
                         >
                             ×
                         </button>
-
                     </div>
 
                     {/* Form */}
@@ -246,7 +248,6 @@ const AddEmployeeForm = ({ onAdd }) => {
                         onSubmit={handleSubmit}
                         className="flex min-h-0 flex-1 flex-col"
                     >
-
                         {/* Scrollable Form Content */}
                         <div className="flex-1 space-y-7 overflow-y-auto p-4 sm:p-6">
 
@@ -379,9 +380,7 @@ const AddEmployeeForm = ({ onAdd }) => {
                             </button>
 
                         </div>
-
                     </form>
-
                 </div>
             </div>
         </>

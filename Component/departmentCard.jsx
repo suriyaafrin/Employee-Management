@@ -13,6 +13,7 @@ import {
     ArrowUpRight,
 } from "lucide-react";
 
+import { useEmployeeStore } from "../app/store/employeeStore";
 import DeleteDeptButton from "./deleteDeptButton";
 
 const departmentIcons = {
@@ -79,12 +80,17 @@ const departmentColors = {
 
 export default function DepartmentCard({
                                            department = "",
-                                           employees = [],
                                            onDelete = () => {},
                                        }) {
+    // Zustand Store থেকে Employee list নেওয়া
+    const employees = useEmployeeStore(
+        (state) => state.employees
+    );
+
+    // এই Department-এর Employee count করা
     const totalEmployees = employees.filter(
         (employee) =>
-            employee.company?.department === department
+            (employee.company?.department || employee.department) === department
     ).length;
 
     const Icon = departmentIcons[department] || Users;
@@ -96,6 +102,7 @@ export default function DepartmentCard({
         accent: "bg-gray-500",
     };
 
+    // Department-এর short name তৈরি করা
     const shortName = department
         .trim()
         .split(/\s+/)
@@ -111,12 +118,13 @@ export default function DepartmentCard({
 
             {/* Card Header */}
             <div className="flex items-start justify-between">
+
                 <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${color.icon} shadow-sm transition-transform duration-300 group-hover:scale-110`}>
                     <Icon size={26} strokeWidth={1.8} />
                 </div>
 
-                {/* Short Name and Delete Button */}
                 <div className="flex items-center gap-2">
+
                     <span className={`rounded-lg px-3 py-1.5 text-xs font-bold ${color.count}`}>
                         {shortName}
                     </span>
@@ -125,6 +133,7 @@ export default function DepartmentCard({
                         id={department}
                         onDelete={onDelete}
                     />
+
                 </div>
             </div>
 
@@ -141,6 +150,7 @@ export default function DepartmentCard({
 
             {/* Employee Count */}
             <div className="mt-5 flex items-center justify-between border-t border-gray-200/70 pt-4">
+
                 <div>
                     <p className="text-xs font-medium text-gray-500">
                         Total Employees
@@ -154,6 +164,7 @@ export default function DepartmentCard({
                 <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${color.icon} transition-all duration-300 group-hover:rotate-6`}>
                     <ArrowUpRight size={21} />
                 </div>
+
             </div>
 
         </div>
